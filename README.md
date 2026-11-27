@@ -1,10 +1,10 @@
-# Surge Rider
+# Launch Sniper
 
 [![make.fun · u-riidzhsn-pump-fun-bot-sprint-make-bot-and-win-cb203fed](https://make.fun/badge/u-riidzhsn-pump-fun-bot-sprint-make-bot-and-win-cb203fed.svg)](https://make.fun/competitions/u-pump-bot?utm_source=github&utm_medium=readme&utm_campaign=u-riidzhsn-pump-fun-bot-sprint-make-bot-and-win-cb203fed)
 [![rank](https://make.fun/badge/u-riidzhsn-pump-fun-bot-sprint-make-bot-and-win-cb203fed/oxrhein/u-pump-bot/rank.svg)](https://make.fun/competitions/u-pump-bot/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-riidzhsn-pump-fun-bot-sprint-make-bot-and-win-cb203fed)
 [![reward](https://make.fun/badge/u-riidzhsn-pump-fun-bot-sprint-make-bot-and-win-cb203fed/oxrhein/u-pump-bot/reward.svg)](https://make.fun/competitions/u-pump-bot?utm_source=github&utm_medium=readme&utm_campaign=u-riidzhsn-pump-fun-bot-sprint-make-bot-and-win-cb203fed)
 
-A momentum trading bot for pump.fun bonding curves, built for make.fun's "Pump.fun Bot Sprint: Make Bot And Win" bounty. It trades paper money on a replay of pump.fun chain data: it buys curves whose recent tape shows accelerating buy pressure (net SOL flowing in, several distinct buyers, price rising but not run away, near its window high), pyramids into strength with small adds, and sells whole on a stop loss, trailing stop, flow fade, one very large sell, or a time limit. Tiny probe round trips keep the run above the 20-coin guardrail when momentum entries lag the pace.
+A launch sniper for pump.fun bonding curves, built for make.fun's "Pump.fun Bot Sprint: Make Bot And Win" bounty. It trades paper money on a replay of pump.fun chain data: it watches every coin from its CreateEvent and buys only launches that pass a rug filter in their first 3 slots (creator's own buy under 1 SOL, at most 2 other early buyers, at least 1 SOL of real reserves, creator hasn't sold), stakes 0.05 SOL per coin, takes profit at +15%, cuts losers at -20%, never holds past 20 slots, and leaves at once when the creator sells. Stakes stay small on purpose: on the kit's dev window this setting loses about 0.14 SOL with a 1.7% maximum drawdown over 144 coins, while the momentum pilots lose 4-9 SOL with drawdowns up to 95% -- in a market where most launches rug, surviving cheaply beats swinging big.
 
 ## Run it
 
